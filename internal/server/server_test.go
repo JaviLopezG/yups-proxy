@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/javilopezg/yups-proxy/internal/checker"
+	"github.com/javilopezg/yups-proxy/internal/i18n"
 	"github.com/javilopezg/yups-proxy/internal/metadata"
 	"github.com/javilopezg/yups-proxy/internal/proxy"
 )
@@ -19,7 +20,11 @@ func setupTestServer(t *testing.T) *Server {
 	}
 
 	cache := metadata.NewCache(1*time.Hour, nil)
-	srv, err := New(Config{AccessLog: false}, reg, cache, nil)
+	bundle, err := i18n.New()
+	if err != nil {
+		t.Fatalf("i18n.New: %v", err)
+	}
+	srv, err := New(Config{AccessLog: false}, reg, cache, nil, bundle)
 	if err != nil {
 		t.Fatalf("failed to create server: %v", err)
 	}
@@ -41,8 +46,8 @@ func TestHomePage(t *testing.T) {
 	if !strings.Contains(body, "YUPS") {
 		t.Errorf("expected body to contain 'YUPS'")
 	}
-	if !strings.Contains(body, "I'm feeling lucky") {
-		t.Errorf("expected body to contain 'I\\'m feeling lucky'")
+	if !strings.Contains(body, "feeling lucky") {
+		t.Errorf("expected body to contain 'feeling lucky'")
 	}
 	if !strings.Contains(body, "Get proxy links") {
 		t.Errorf("expected body to contain 'Get proxy links'")
@@ -75,7 +80,7 @@ func TestNormalUserRedirect(t *testing.T) {
 		t.Errorf("expected location to contain '/Wikipedia', got %q", location)
 	}
 
-	vary := rec.Header().Get("Vary")
+	vary := strings.Join(rec.Header().Values("Vary"), ", ")
 	if !strings.Contains(vary, "User-Agent") {
 		t.Errorf("expected Vary: User-Agent header, got %q", vary)
 	}
@@ -101,7 +106,7 @@ func TestSocialBotPreview(t *testing.T) {
 		t.Errorf("expected body to list available proxies")
 	}
 
-	vary := rec.Header().Get("Vary")
+	vary := strings.Join(rec.Header().Values("Vary"), ", ")
 	if !strings.Contains(vary, "User-Agent") {
 		t.Errorf("expected Vary: User-Agent header")
 	}
@@ -137,7 +142,11 @@ twitter,inactive_mirror,domain_replace,https://inactive.example.com/,x.com,Inact
 	}
 	cache := metadata.NewCache(1*time.Hour, nil)
 	chk := checker.New(reg, 5*time.Minute, 1*time.Second, 2)
-	srv, err := New(Config{AccessLog: false}, reg, cache, chk)
+	bundle, err := i18n.New()
+	if err != nil {
+		t.Fatalf("i18n.New: %v", err)
+	}
+	srv, err := New(Config{AccessLog: false}, reg, cache, chk, bundle)
 	if err != nil {
 		t.Fatalf("failed to create server: %v", err)
 	}
@@ -672,7 +681,12 @@ func TestStatusPageWithChecker(t *testing.T) {
 	}
 	chk.SetReportForTesting(report)
 
-	srv, err := New(Config{AccessLog: false}, reg, cache, chk)
+	bundle, err := i18n.New()
+	if err != nil {
+		t.Fatalf("i18n.New: %v", err)
+	}
+	srv, err := New(Config{AccessLog: false}, reg, cache, chk, bundle)
+
 	if err != nil {
 		t.Fatalf("failed to create server: %v", err)
 	}
@@ -807,7 +821,12 @@ broken,broken_tech,domain_replace,https://broken.example.com/,*.invalid,Broken P
 			t.Fatalf("failed to load broken csv: %v", err)
 		}
 		cache := metadata.NewCache(1*time.Hour, nil)
-		brokenSrv, err := New(Config{AccessLog: false}, customReg, cache, nil)
+		bundle, err := i18n.New()
+		if err != nil {
+			t.Fatalf("i18n.New: %v", err)
+		}
+		brokenSrv, err := New(Config{AccessLog: false}, customReg, cache, nil, bundle)
+
 		if err != nil {
 			t.Fatalf("failed to create server: %v", err)
 		}

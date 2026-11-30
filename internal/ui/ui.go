@@ -8,6 +8,8 @@ import (
 	"net/http"
 
 	"github.com/javilopezg/yups-proxy/internal/checker"
+	"github.com/javilopezg/yups-proxy/internal/i18n"
+	"golang.org/x/text/language"
 )
 
 //go:embed templates/*
@@ -16,84 +18,105 @@ var templatesFS embed.FS
 //go:embed static/*
 var staticFS embed.FS
 
-// Renderer handles HTML template rendering.
-type Renderer struct {
-	indexTmpl   *template.Template
-	resultsTmpl *template.Template
-	helpTmpl    *template.Template
-	statusTmpl  *template.Template
+// templateSet holds one language's parsed templates.
+type templateSet struct {
+	index   *template.Template
+	results *template.Template
+	help    *template.Template
+	status  *template.Template
 }
 
-// NewRenderer parses and prepares embedded HTML templates.
-func NewRenderer() (*Renderer, error) {
-	indexContent, err := templatesFS.ReadFile("templates/index.html")
-	if err != nil {
-		return nil, fmt.Errorf("failed to read index.html: %w", err)
-	}
-	indexTmpl, err := template.New("index").Parse(string(indexContent))
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse index.html: %w", err)
+// Renderer handles HTML template rendering for every supported language.
+type Renderer struct {
+	sets        map[language.Tag]*templateSet
+	fallback    *templateSet
+	fallbackTag language.Tag
+}
+
+// NewRenderer parses the embedded templates once per supported language.
+func NewRenderer(b *i18n.Bundle) (*Renderer, error) {
+	paths := map[string]string{
+		"index":   "templates/index.html",
+		"results": "templates/results.html",
+		"help":    "templates/help.html",
+		"status":  "templates/status.html",
 	}
 
-	resultsContent, err := templatesFS.ReadFile("templates/results.html")
-	if err != nil {
-		return nil, fmt.Errorf("failed to read results.html: %w", err)
-	}
-	resultsTmpl, err := template.New("results").Parse(string(resultsContent))
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse results.html: %w", err)
-	}
-
-	helpContent, err := templatesFS.ReadFile("templates/help.html")
-	if err != nil {
-		return nil, fmt.Errorf("failed to read help.html: %w", err)
-	}
-	helpTmpl, err := template.New("help").Parse(string(helpContent))
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse help.html: %w", err)
+	contents := make(map[string]string, len(paths))
+	for name, path := range paths {
+		raw, err := templatesFS.ReadFile(path)
+		if err != nil {
+			return nil, fmt.Errorf("failed to read %s: %w", path, err)
+		}
+		contents[name] = string(raw)
 	}
 
-	statusContent, err := templatesFS.ReadFile("templates/status.html")
-	if err != nil {
-		return nil, fmt.Errorf("failed to read status.html: %w", err)
-	}
-	statusTmpl, err := template.New("status").Parse(string(statusContent))
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse status.html: %w", err)
+	r := &Renderer{sets: make(map[language.Tag]*templateSet, len(b.Languages()))}
+	for _, tag := range b.Languages() {
+		fm := b.Translator(tag).FuncMap()
+		set := &templateSet{}
+		for name, src := range contents {
+			tmpl, err := template.New(name).Funcs(fm).Parse(src)
+			if err != nil {
+				return nil, fmt.Errorf("failed to parse %s for %s: %w", name, tag, err)
+			}
+			switch name {
+			case "index":
+				set.index = tmpl
+			case "results":
+				set.results = tmpl
+			case "help":
+				set.help = tmpl
+			case "status":
+				set.status = tmpl
+			}
+		}
+		r.sets[tag] = set
 	}
 
-	return &Renderer{
-		indexTmpl:   indexTmpl,
-		resultsTmpl: resultsTmpl,
-		helpTmpl:    helpTmpl,
-		statusTmpl:  statusTmpl,
-	}, nil
+	r.fallbackTag = b.Languages()[0]
+	r.fallback = r.sets[r.fallbackTag]
+	return r, nil
+}
+
+// set returns the template set for lang, falling back to the source language.
+func (r *Renderer) set(lang language.Tag) (*templateSet, language.Tag) {
+	if s, ok := r.sets[lang]; ok {
+		return s, lang
+	}
+	return r.fallback, r.fallbackTag
 }
 
 // IndexViewData contains data required to render the homepage.
 type IndexViewData struct {
 	PrefixURL string
+	Lang      string
 }
 
 // RenderIndex renders the Google-style minimal homepage.
-func (r *Renderer) RenderIndex(w http.ResponseWriter, data IndexViewData) error {
+func (r *Renderer) RenderIndex(w http.ResponseWriter, lang language.Tag, data IndexViewData) error {
+	set, tag := r.set(lang)
+	data.Lang = tag.String()
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	return r.indexTmpl.Execute(w, data)
+	return set.index.Execute(w, data)
 }
 
 // HelpViewData contains data required to render the help / step-by-step page.
 type HelpViewData struct {
 	ErrorMessage string
 	BaseURL      string
+	Lang         string
 }
 
 // RenderHelp renders the step-by-step help and guide page.
-func (r *Renderer) RenderHelp(w http.ResponseWriter, data HelpViewData, statusCode int) error {
+func (r *Renderer) RenderHelp(w http.ResponseWriter, lang language.Tag, data HelpViewData, statusCode int) error {
+	set, tag := r.set(lang)
+	data.Lang = tag.String()
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if statusCode > 0 {
 		w.WriteHeader(statusCode)
 	}
-	return r.helpTmpl.Execute(w, data)
+	return set.help.Execute(w, data)
 }
 
 // ResultsViewData contains data required to render the preview/links page.
@@ -105,6 +128,7 @@ type ResultsViewData struct {
 	ActiveProxies      []ProxyLink
 	ManualProxies      []ProxyLink
 	InactiveProxies    []ProxyLink
+	Lang               string
 }
 
 // ProxyLink represents an available proxy destination for the results page.
@@ -118,30 +142,35 @@ type ProxyLink struct {
 }
 
 // RenderResults renders the proxy results & smart card page.
-func (r *Renderer) RenderResults(w http.ResponseWriter, data ResultsViewData) error {
+func (r *Renderer) RenderResults(w http.ResponseWriter, lang language.Tag, data ResultsViewData) error {
+	set, tag := r.set(lang)
+	data.Lang = tag.String()
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	return r.resultsTmpl.Execute(w, data)
+	return set.results.Execute(w, data)
 }
 
 // StatusViewData contains data required to render the proxy health status page.
 type StatusViewData struct {
-	HasReport          bool
+	HasReport         bool
 	CheckedAtFormatted string
-	DurationFormatted  string
-	Total              int
-	Active             int
-	Inactive           int
-	Skipped            int
-	Fallback           int
-	FallbackServices   []string
-	ByService          []checker.ServiceCounts
-	Results            []checker.CheckResult
+	DurationFormatted string
+	Total             int
+	Active            int
+	Inactive          int
+	Skipped           int
+	Fallback          int
+	FallbackServices  []string
+	ByService         []checker.ServiceCounts
+	Results           []checker.CheckResult
+	Lang              string
 }
 
 // RenderStatus renders the proxy health check status page.
-func (r *Renderer) RenderStatus(w http.ResponseWriter, data StatusViewData) error {
+func (r *Renderer) RenderStatus(w http.ResponseWriter, lang language.Tag, data StatusViewData) error {
+	set, tag := r.set(lang)
+	data.Lang = tag.String()
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	return r.statusTmpl.Execute(w, data)
+	return set.status.Execute(w, data)
 }
 
 // StaticFileSystem returns an http.FileSystem serving the embedded static directory.

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Use YUPS - Your Unified Proxy Service</title>
+    <title>{{ T "How to Use YUPS - Your Unified Proxy Service" }}</title>
     <meta name="description" content="Step-by-step guide on how to use YUPS to access and share web content via privacy-preserving proxies.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="How to Use YUPS - Help & Guide">
+    <meta property="og:title" content="{{ T "How to Use YUPS" }} - {{ T "Help & Guide" }}">
     <meta property="og:description" content="Step-by-step guide on how to use YUPS to access and share web content via privacy-preserving proxies.">
     <meta property="og:image" content="/static/logo.png">
     <meta property="og:type" content="website">
@@ -316,23 +316,23 @@
             <span>YUPS</span>
         </a>
         <nav class="header-nav">
-            <a href="/" class="nav-link">Home</a>
-            <a href="/help" class="nav-link active">Help</a>
-            <a href="/status" class="nav-link">Status</a>
+            <a href="/" class="nav-link">{{ T "Home" }}</a>
+            <a href="/help" class="nav-link active">{{ T "Help" }}</a>
+            <a href="/status" class="nav-link">{{ T "Status" }}</a>
         </nav>
     </header>
 
     <main>
         {{ if .ErrorMessage }}
         <div class="alert-box">
-            <h3>Notice</h3>
+            <h3>{{ T "Notice" }}</h3>
             <p>{{ .ErrorMessage }}</p>
         </div>
         {{ end }}
 
         <div class="guide-header">
-            <h1>How to Use YUPS</h1>
-            <p>Your Unified Proxy Service bridges the web to privacy-respecting, fast, and open alternatives.</p>
+            <h1>{{ T "How to Use YUPS" }}</h1>
+            <p>{{ T "Your Unified Proxy Service bridges the web to privacy-respecting, fast, and open alternatives." }}</p>
         </div>
 
         <div class="steps-container">
@@ -340,9 +340,9 @@
             <div class="step-card">
                 <div class="step-number">1</div>
                 <div class="step-content">
-                    <h2 class="step-title">Get any link</h2>
+                    <h2 class="step-title">{{ T "Get any link" }}</h2>
                     <p class="step-desc">
-                        Find an article, tweet, post, or video that you want to open privately or share with friends without tracking or login walls.
+                        {{ T "Find an article, tweet, post, or video that you want to open privately or share with friends without tracking or login walls." }}
                     </p>
                     <div class="code-box">
                         https://www.reddit.com/r/mildlyinfuriating/comments/1wa535y/a_12_pack_of_soda_is_1299/
@@ -354,15 +354,15 @@
             <div class="step-card">
                 <div class="step-number">2</div>
                 <div class="step-content">
-                    <h2 class="step-title">Prepend <code>https://yups.io/?url=</code> (or simply <code>https://yups.io/</code>)</h2>
+                    <h2 class="step-title">{{ T "Prepend" }} <code>https://yups.io/?url=</code> {{ T "(or simply" }} <code>https://yups.io/</code>)</h2>
                     <p class="step-desc">
-                        Place the YUPS address right in front of your destination link:
+                        {{ T "Place the YUPS address right in front of your destination link:" }}
                     </p>
                     <div class="code-box">
                         <span class="highlight-part">https://yups.io/?url=</span>https://www.reddit.com/r/mildlyinfuriating/comments/1wa535y/a_12_pack_of_soda_is_1299/
                     </div>
                     <p class="step-desc" style="font-size: 0.88rem; color: var(--muted-text); margin-top: 10px; margin-bottom: 6px;">
-                        Tip: You can also prepend <code>https://yups.io/</code> directly to any URL without query parameters:
+                        {{ T "Tip: You can also prepend" }} <code>https://yups.io/</code> {{ T "directly to any URL without query parameters:" }}
                     </p>
                     <div class="code-box">
                         <span class="highlight-part">https://yups.io/</span>reddit.com/r/mildlyinfuriating/comments/1wa535y/a_12_pack_of_soda_is_1299/
@@ -374,23 +374,23 @@
             <div class="step-card">
                 <div class="step-number">3</div>
                 <div class="step-content">
-                    <h2 class="step-title">Open or share seamlessly</h2>
+                    <h2 class="step-title">{{ T "Open or share seamlessly" }}</h2>
                     <p class="step-desc">
-                        Depending on how you use the link, YUPS takes care of the rest automatically:
+                        {{ T "Depending on how you use the link, YUPS takes care of the rest automatically:" }}
                     </p>
                     
                     <div class="features-grid">
                         <div class="feature-box">
-                            <strong>In your browser</strong>
-                            <p>You are instantly redirected to a working, fast alternative frontend (such as Redlib, Nitter, or Invidious).</p>
+                            <strong>{{ T "In your browser" }}</strong>
+                            <p>{{ T "You are instantly redirected to a working, fast alternative frontend (such as Redlib, Nitter, or Invidious)." }}</p>
                         </div>
                         <div class="feature-box">
-                            <strong>Shared on chat apps</strong>
-                            <p>When posted on Telegram, WhatsApp, Discord, or Slack, a rich preview card with image and title is generated automatically.</p>
+                            <strong>{{ T "Shared on chat apps" }}</strong>
+                            <p>{{ T "When posted on Telegram, WhatsApp, Discord, or Slack, a rich preview card with image and title is generated automatically." }}</p>
                         </div>
                         <div class="feature-box">
-                            <strong>Choose your mirror</strong>
-                            <p>Add <code>&action=links</code> to see all available mirrors and select your preferred proxy manually.</p>
+                            <strong>{{ T "Choose your mirror" }}</strong>
+                            <p>{{ T "Add" }} <code>&action=links</code> {{ T "to see all available mirrors and select your preferred proxy manually." }}</p>
                         </div>
                     </div>
                 </div>
@@ -398,26 +398,26 @@
         </div>
 
         <div class="action-center">
-            <a href="/" class="btn-home">Try it on YUPS Home →</a>
+            <a href="/" class="btn-home">{{ T "Try it on YUPS Home →" }}</a>
         </div>
     </main>
 
     <footer>
         <div class="footer-links">
-            <a href="/">Home</a>
+            <a href="/">{{ T "Home" }}</a>
             <span>•</span>
-            <a href="/help">Help & Guide</a>
+            <a href="/help">{{ T "Help & Guide" }}</a>
             <span>•</span>
-            <a href="/status">Proxy Status</a>
+            <a href="/status">{{ T "Proxy Status" }}</a>
             <span>•</span>
-            <a href="https://github.com/javilopezg/yups-proxy" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            <a href="https://github.com/javilopezg/yups-proxy" target="_blank" rel="noopener noreferrer">{{ T "GitHub Repository" }}</a>
             <span>•</span>
             <a href="mailto:mail@javilopezg.com">mail@javilopezg.com</a>
             <span>•</span>
             <span>BSD-3-Clause License</span>
         </div>
         <div>
-            YUPS • Accessible, open and privacy-respecting web aggregation
+            YUPS • {{ T "Accessible, open and privacy-respecting web aggregation" }}
         </div>
     </footer>
 </body>
