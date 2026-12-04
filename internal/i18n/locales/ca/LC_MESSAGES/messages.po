@@ -1,0 +1,409 @@
+# Catalan translation for YUPS Proxy Service.
+# Copyright (C) 2026 Dani Talens
+# This file is distributed under the same license as the yups-proxy project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yups-proxy\n"
+"Report-Msgid-Bugs-To: https://github.com/JaviLopezG/yups-proxy/issues\n"
+"POT-Creation-Date: 2026-12-02 16:47+0100\n"
+"PO-Revision-Date: 2026-12-02 16:50+0100\n"
+"Last-Translator: Dani Talens <dtalens@dtalens.com>\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
+
+#: internal/server/server.go:168
+msgid "Failed to render help page"
+msgstr "No s'ha pogut mostrar la pàgina d'ajuda"
+
+#: internal/server/server.go:182
+msgid "Method not allowed"
+msgstr "Mètode no permès"
+
+#: internal/server/server.go:208
+msgid "Internal Server Error"
+msgstr "Error intern del servidor"
+
+#: internal/server/server.go:224
+msgid "The requested page or resource could not be found (404)."
+msgstr "No s'ha trobat la pàgina o el recurs sol·licitat (404)."
+
+#: internal/server/server.go:267
+msgid ""
+"We could not recognize a valid URL from your request. Check out the usage "
+"guide below."
+msgstr ""
+"No s'ha reconegut cap URL vàlida a la teva petició. Consulta la guia d'ús "
+"que hi ha a continuació."
+
+#: internal/server/server.go:270
+msgid "Invalid URL request"
+msgstr "Petició d'URL no vàlida"
+
+#: internal/server/server.go:285
+msgid "Failed to render home page"
+msgstr "No s'ha pogut mostrar la pàgina d'inici"
+
+#: internal/server/server.go:316
+msgid "Invalid URL provided: %v"
+msgstr "URL no vàlida: %v"
+
+#: internal/server/server.go:331
+msgid "Failed to revert proxy URL: %v"
+msgstr "No s'ha pogut revertir l'URL del proxy: %v"
+
+#: internal/server/server.go:340
+msgid "Invalid reverted URL: %v"
+msgstr "URL revertida no vàlida: %v"
+
+#: internal/server/server.go:369 internal/server/server.go:409
+msgid "No proxy available"
+msgstr "No hi ha cap proxy disponible"
+
+#: internal/server/server.go:375 internal/server/server.go:415
+msgid "Failed to generate proxy redirect"
+msgstr "No s'ha pogut generar la redirecció del proxy"
+
+#: internal/server/server.go:454 internal/ui/templates/results.html:501
+#: internal/ui/templates/status.html:393 internal/ui/templates/status.html:423
+msgid "Active"
+msgstr "Actiu"
+
+#: internal/server/server.go:458 internal/ui/templates/results.html:533
+#: internal/ui/templates/status.html:401
+msgid "Manual"
+msgstr "Manual"
+
+#: internal/server/server.go:462 internal/ui/templates/results.html:565
+#: internal/ui/templates/status.html:397 internal/ui/templates/status.html:424
+msgid "Inactive"
+msgstr "Inactiu"
+
+#: internal/server/server.go:509
+msgid "Failed to render preview"
+msgstr "No s'ha pogut mostrar la previsualització"
+
+#: internal/ui/templates/help.html:6
+msgid "How to Use YUPS - Your Unified Proxy Service"
+msgstr "Com utilitzar YUPS - El teu servei de proxy unificat"
+
+#: internal/ui/templates/help.html:10 internal/ui/templates/help.html:334
+msgid "How to Use YUPS"
+msgstr "Com utilitzar YUPS"
+
+#: internal/ui/templates/help.html:10 internal/ui/templates/help.html:409
+#: internal/ui/templates/index.html:424 internal/ui/templates/status.html:463
+msgid "Help & Guide"
+msgstr "Ajuda i guia"
+
+#: internal/ui/templates/help.html:319 internal/ui/templates/help.html:407
+#: internal/ui/templates/index.html:377 internal/ui/templates/index.html:422
+#: internal/ui/templates/results.html:451
+#: internal/ui/templates/results.html:583 internal/ui/templates/status.html:358
+#: internal/ui/templates/status.html:461
+msgid "Home"
+msgstr "Inici"
+
+#: internal/ui/templates/help.html:320 internal/ui/templates/index.html:378
+#: internal/ui/templates/results.html:452 internal/ui/templates/status.html:359
+msgid "Help"
+msgstr "Ajuda"
+
+#: internal/ui/templates/help.html:321 internal/ui/templates/index.html:379
+#: internal/ui/templates/results.html:453 internal/ui/templates/status.html:360
+msgid "Status"
+msgstr "Estat"
+
+#: internal/ui/templates/help.html:328 internal/ui/templates/status.html:413
+msgid "Notice"
+msgstr "Avís"
+
+#: internal/ui/templates/help.html:335
+msgid ""
+"Your Unified Proxy Service bridges the web to privacy-respecting, fast, and "
+"open alternatives."
+msgstr ""
+"El teu servei de proxy unificat connecta el web amb alternatives ràpides, "
+"obertes i respectuoses amb la privadesa."
+
+#: internal/ui/templates/help.html:343
+msgid "Get any link"
+msgstr "Obtén qualsevol enllaç"
+
+#: internal/ui/templates/help.html:345
+msgid ""
+"Find an article, tweet, post, or video that you want to open privately or "
+"share with friends without tracking or login walls."
+msgstr ""
+"Troba un article, tuit, publicació o vídeo que vulguis obrir de manera "
+"privada o compartir amb amics sense seguiment ni murs de registre."
+
+#: internal/ui/templates/help.html:357
+msgid "Prepend"
+msgstr "Anteposa"
+
+#: internal/ui/templates/help.html:357
+msgid "(or simply"
+msgstr "(o simplement"
+
+#: internal/ui/templates/help.html:359
+msgid "Place the YUPS address right in front of your destination link:"
+msgstr "Posa l'adreça de YUPS just davant del teu enllaç de destí:"
+
+#: internal/ui/templates/help.html:365
+msgid "Tip: You can also prepend"
+msgstr "Consell: també pots anteposar"
+
+#: internal/ui/templates/help.html:365
+msgid "directly to any URL without query parameters:"
+msgstr "directament a qualsevol URL sense paràmetres de consulta:"
+
+#: internal/ui/templates/help.html:377
+msgid "Open or share seamlessly"
+msgstr "Obre o comparteix sense complicacions"
+
+#: internal/ui/templates/help.html:379
+msgid ""
+"Depending on how you use the link, YUPS takes care of the rest automatically:"
+msgstr ""
+"Segons com facis servir l'enllaç, YUPS s'encarrega de la resta "
+"automàticament:"
+
+#: internal/ui/templates/help.html:384
+msgid "In your browser"
+msgstr "Al teu navegador"
+
+#: internal/ui/templates/help.html:385
+msgid ""
+"You are instantly redirected to a working, fast alternative frontend (such "
+"as Redlib, Nitter, or Invidious)."
+msgstr ""
+"Se't redirigeix a l'instant a una interfície alternativa ràpida i funcional "
+"(com Redlib, Nitter o Invidious)."
+
+#: internal/ui/templates/help.html:388
+msgid "Shared on chat apps"
+msgstr "Compartit a aplicacions de xat"
+
+#: internal/ui/templates/help.html:389
+msgid ""
+"When posted on Telegram, WhatsApp, Discord, or Slack, a rich preview card "
+"with image and title is generated automatically."
+msgstr ""
+"Quan es publica a Telegram, WhatsApp, Discord o Slack, es genera "
+"automàticament una targeta de previsualització amb imatge i títol."
+
+#: internal/ui/templates/help.html:392
+msgid "Choose your mirror"
+msgstr "Tria el teu mirall"
+
+#: internal/ui/templates/help.html:393
+msgid "Add"
+msgstr "Afegeix"
+
+#: internal/ui/templates/help.html:393
+msgid "to see all available mirrors and select your preferred proxy manually."
+msgstr ""
+"per veure tots els miralls disponibles i triar el proxy que prefereixis "
+"manualment."
+
+#: internal/ui/templates/help.html:401
+msgid "Try it on YUPS Home →"
+msgstr "Prova-ho a l'inici de YUPS →"
+
+#: internal/ui/templates/help.html:411 internal/ui/templates/index.html:426
+#: internal/ui/templates/status.html:465
+msgid "Proxy Status"
+msgstr "Estat dels proxys"
+
+#: internal/ui/templates/help.html:413 internal/ui/templates/index.html:428
+#: internal/ui/templates/status.html:467
+msgid "GitHub Repository"
+msgstr "Repositori de GitHub"
+
+#: internal/ui/templates/help.html:420 internal/ui/templates/index.html:435
+#: internal/ui/templates/results.html:596 internal/ui/templates/status.html:474
+msgid "Accessible, open and privacy-respecting web aggregation"
+msgstr "Agregació web accessible, oberta i respectuosa amb la privadesa"
+
+#: internal/ui/templates/index.html:6
+msgid "YUPS - Your Unified Proxy Service"
+msgstr "YUPS - El teu servei de proxy unificat"
+
+#: internal/ui/templates/index.html:387
+msgid "Your Unified Proxy Service"
+msgstr "El teu servei de proxy unificat"
+
+#: internal/ui/templates/index.html:398
+msgid "x.com/..., reddit.com/..., or any page"
+msgstr "x.com/..., reddit.com/..., o qualsevol pàgina"
+
+#: internal/ui/templates/index.html:404 internal/ui/templates/index.html:409
+msgid "Copy"
+msgstr "Copia"
+
+#: internal/ui/templates/index.html:404
+msgid "Copied!"
+msgstr "Copiat!"
+
+#: internal/ui/templates/index.html:413
+msgid "I'm feeling lucky"
+msgstr "Tinc sort"
+
+#: internal/ui/templates/index.html:414
+msgid "Get proxy links"
+msgstr "Obtén els enllaços del proxy"
+
+#: internal/ui/templates/index.html:416
+msgid ""
+"Pressing Enter triggers I'm feeling lucky and redirects immediately to a "
+"fast proxy mirror."
+msgstr ""
+"En prémer Enter s'activa «Tinc sort» i et redirigeix immediatament a un "
+"mirall de proxy ràpid."
+
+#: internal/ui/templates/results.html:6
+msgid "YUPS Proxy"
+msgstr "Proxys de YUPS"
+
+#: internal/ui/templates/results.html:472
+msgid "Source:"
+msgstr "Font:"
+
+#: internal/ui/templates/results.html:474
+msgid "First seen:"
+msgstr "Vist per última vegada:"
+
+#: internal/ui/templates/results.html:481
+msgid "Available Proxy Mirrors"
+msgstr "Miralls de proxys disponibles"
+
+#: internal/ui/templates/results.html:489
+msgid "Active Proxies"
+msgstr "Proxys actius"
+
+#: internal/ui/templates/results.html:491
+msgid "Verified online by health checks"
+msgstr "Verificats en línia per les comprovacions de salut"
+
+#: internal/ui/templates/results.html:508
+#: internal/ui/templates/results.html:540
+#: internal/ui/templates/results.html:572
+msgid "Open in %s →"
+msgstr "Obre amb %s →"
+
+#: internal/ui/templates/results.html:521
+msgid "Manual Mode Proxies"
+msgstr "Proxys en mode manual"
+
+#: internal/ui/templates/results.html:523
+msgid "Excluded from automated health checks"
+msgstr "Exclosos de les comprovacions de salut automàtiques"
+
+#: internal/ui/templates/results.html:553
+msgid "Inactive Proxies"
+msgstr "Proxys inactius"
+
+#: internal/ui/templates/results.html:555
+msgid "Currently failing health checks or offline"
+msgstr "Actualment fallen les comprovacions de salut o estan fora de línia"
+
+#: internal/ui/templates/status.html:6
+msgid "Proxy Status - YUPS"
+msgstr "Estat dels proxys - YUPS"
+
+#: internal/ui/templates/status.html:353
+msgid "Auto-refresh"
+msgstr "Actualització automàtica"
+
+#: internal/ui/templates/status.html:355
+msgid "Paused"
+msgstr "En pausa"
+
+#: internal/ui/templates/status.html:356
+msgid "Refresh"
+msgstr "Actualitza"
+
+#: internal/ui/templates/status.html:367
+msgid "YUPS Proxy Status"
+msgstr "Estat dels proxys de YUPS"
+
+#: internal/ui/templates/status.html:368
+msgid ""
+"Live health checks and availability monitoring for configured proxy "
+"instances."
+msgstr ""
+"Comprovacions de salut en directe i monitoratge de disponibilitat per a les "
+"instàncies de proxy configurades."
+
+#: internal/ui/templates/status.html:372
+msgid "Initial Health Check in Progress"
+msgstr "Comprovació de salut inicial en curs"
+
+#: internal/ui/templates/status.html:373
+msgid ""
+"The background checker is verifying proxies for the first time. This page "
+"will update automatically once complete."
+msgstr ""
+"El verificador en segon pla està verificant els proxys per primera vegada. "
+"Aquesta pàgina s'actualitzarà automàticament quan acabi."
+
+#: internal/ui/templates/status.html:380
+msgid "Proxy Health Summary"
+msgstr "Resum de salut dels proxys"
+
+#: internal/ui/templates/status.html:382
+msgid "Checked: %s (took %s)"
+msgstr "Comprovat: %s (ha trigat %s)"
+
+#: internal/ui/templates/status.html:389
+msgid "Total Proxies"
+msgstr "Proxys en total"
+
+#: internal/ui/templates/status.html:406
+msgid "Fallback Active"
+msgstr "Fallback actius"
+
+#: internal/ui/templates/status.html:413
+msgid "All probed proxies were down or unresponsive for categories:"
+msgstr ""
+"Tots els proxys provats estaven caiguts o no responien per a les categories:"
+
+#: internal/ui/templates/status.html:414
+msgid ""
+"They have been kept active as a fallback in case an upstream bot challenge "
+"or software update expelled bot requests."
+msgstr ""
+"S'han mantingut actius com a fallback per si un repte de bot o una "
+"actualització del programari expulsa les peticions de bots."
+
+#: internal/ui/templates/status.html:418
+msgid "Breakdown by Service"
+msgstr "Desglossament per servei"
+
+#: internal/ui/templates/status.html:422
+msgid "Service"
+msgstr "Servei"
+
+#: internal/ui/templates/status.html:425
+msgid "Manual / Skipped"
+msgstr "Manuals / omesos"
+
+#: internal/ui/templates/status.html:426
+msgid "Category Fallback"
+msgstr "Fallback de categoria"
+
+#: internal/ui/templates/status.html:446
+msgid "Detailed Check Results"
+msgstr "Resultats detallats de la comprovació"
+
+#: internal/ui/templates/status.html:447
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] "%d entrada"
+msgstr[1] "%d entrades"

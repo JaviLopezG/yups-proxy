@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build and vet
+        run: |
+          go build ./...
+          go vet ./...
+
+      - name: Run tests
+        run: go test -count=1 ./...
+
+      - name: Validate PO catalogs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          for po in internal/i18n/locales/*/LC_MESSAGES/messages.po; do
+            echo "checking $po"
+            msgfmt -c -o /dev/null "$po"
+          done
+
+      - name: Translations up to date
+        run: make i18n-check

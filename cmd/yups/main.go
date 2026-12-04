@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/javilopezg/yups-proxy/internal/checker"
+	"github.com/javilopezg/yups-proxy/internal/i18n"
 	"github.com/javilopezg/yups-proxy/internal/metadata"
 	"github.com/javilopezg/yups-proxy/internal/proxy"
 	"github.com/javilopezg/yups-proxy/internal/server"
@@ -109,7 +110,13 @@ func main() {
 		BaseURL:   *baseURLFlag,
 		AccessLog: *accessLogFlag,
 	}
-	srv, err := server.New(cfg, reg, cache, chk)
+
+	i18nBundle, err := i18n.New()
+	if err != nil {
+		log.Fatalf("Failed to initialize i18n: %v", err)
+	}
+
+	srv, err := server.New(cfg, reg, cache, chk, i18nBundle)
 	if err != nil {
 		log.Fatalf("Failed to initialize server: %v", err)
 	}
@@ -197,4 +204,3 @@ func fileExists(path string) bool {
 	}
 	return !info.IsDir()
 }
-

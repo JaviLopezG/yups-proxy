@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javilopezg/yups-proxy/internal/i18n"
 	"github.com/javilopezg/yups-proxy/internal/metadata"
 	"github.com/javilopezg/yups-proxy/internal/proxy"
 	"github.com/javilopezg/yups-proxy/internal/server"
@@ -84,7 +85,11 @@ func setupBatteryServer(t *testing.T) *server.Server {
 	}
 
 	cache := metadata.NewCache(1*time.Hour, nil)
-	srv, err := server.New(server.Config{AccessLog: false}, reg, cache, nil)
+	bundle, err := i18n.New()
+	if err != nil {
+		t.Fatalf("i18n.New: %v", err)
+	}
+	srv, err := server.New(server.Config{AccessLog: false}, reg, cache, nil, bundle)
 	if err != nil {
 		t.Fatalf("failed to create server: %v", err)
 	}
@@ -117,7 +122,7 @@ func TestBatteryServices(t *testing.T) {
 					t.Errorf("expected location %q to contain %q", loc, tc.ExpectedDestSubstr)
 				}
 
-				vary := rec.Header().Get("Vary")
+				vary := strings.Join(rec.Header().Values("Vary"), ", ")
 				if !strings.Contains(vary, "User-Agent") {
 					t.Errorf("missing Vary: User-Agent header")
 				}
@@ -144,7 +149,7 @@ func TestBatteryServices(t *testing.T) {
 					t.Errorf("expected proxy mirror listings in bot preview")
 				}
 
-				vary := rec.Header().Get("Vary")
+				vary := strings.Join(rec.Header().Values("Vary"), ", ")
 				if !strings.Contains(vary, "User-Agent") {
 					t.Errorf("missing Vary: User-Agent header")
 				}

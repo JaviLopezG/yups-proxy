@@ -11,6 +11,7 @@ import (
 
 	"github.com/javilopezg/yups-proxy/internal/bot"
 	"github.com/javilopezg/yups-proxy/internal/checker"
+	"github.com/javilopezg/yups-proxy/internal/i18n"
 	"github.com/javilopezg/yups-proxy/internal/metadata"
 	"github.com/javilopezg/yups-proxy/internal/proxy"
 	"github.com/javilopezg/yups-proxy/internal/ui"
@@ -26,28 +27,30 @@ type Config struct {
 
 // Server encapsulates the YUPS HTTP services.
 type Server struct {
-	config   Config
-	registry *proxy.Registry
-	cache    *metadata.Cache
-	checker  *checker.Checker
-	renderer *ui.Renderer
-	mux      *http.ServeMux
+	config     Config
+	registry   *proxy.Registry
+	cache      *metadata.Cache
+	checker    *checker.Checker
+	renderer   *ui.Renderer
+	i18nBundle *i18n.Bundle
+	mux        *http.ServeMux
 }
 
 // New creates and configures a new Server instance.
-func New(cfg Config, registry *proxy.Registry, cache *metadata.Cache, chk *checker.Checker) (*Server, error) {
-	renderer, err := ui.NewRenderer()
+func New(cfg Config, registry *proxy.Registry, cache *metadata.Cache, chk *checker.Checker, i18nBundle *i18n.Bundle) (*Server, error) {
+	renderer, err := ui.NewRenderer(i18nBundle)
 	if err != nil {
 		return nil, fmt.Errorf("failed to initialize ui renderer: %w", err)
 	}
 
 	s := &Server{
-		config:   cfg,
-		registry: registry,
-		cache:    cache,
-		checker:  chk,
-		renderer: renderer,
-		mux:      http.NewServeMux(),
+		config:     cfg,
+		registry:   registry,
+		cache:      cache,
+		checker:    chk,
+		renderer:   renderer,
+		i18nBundle: i18nBundle,
+		mux:        http.NewServeMux(),
 	}
 
 	s.routes()
@@ -84,7 +87,7 @@ func (s *Server) Handler() http.Handler {
 		}
 		s.mux.ServeHTTP(w, r)
 	})
-	return s.loggingMiddleware(recoveryWrapper)
+	return s.loggingMiddleware(s.i18nBundle.Middleware(recoveryWrapper))
 }
 
 // responseRecorder captures the status code for logging.
@@ -160,8 +163,9 @@ func (s *Server) handleHelp(w http.ResponseWriter, r *http.Request) {
 	if rec, ok := w.(*responseRecorder); ok {
 		rec.action = "HELP"
 	}
-	if err := s.renderer.RenderHelp(w, ui.HelpViewData{BaseURL: s.config.BaseURL}, http.StatusOK); err != nil {
-		http.Error(w, "Failed to render help page", http.StatusInternalServerError)
+	loc := s.i18nBundle.From(r.Context())
+	if err := s.renderer.RenderHelp(w, loc.Tag, ui.HelpViewData{BaseURL: s.config.BaseURL}, http.StatusOK); err != nil {
+		http.Error(w, loc.Gettext("Failed to render help page"), http.StatusInternalServerError)
 	}
 }
 
@@ -173,8 +177,9 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 	if rec, ok := w.(*responseRecorder); ok {
 		rec.action = "STATUS"
 	}
+	loc := s.i18nBundle.From(r.Context())
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		http.Error(w, loc.Gettext("Method not allowed"), http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -198,13 +203,15 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	if err := s.renderer.RenderStatus(w, data); err != nil {
+	if err := s.renderer.RenderStatus(w, loc.Tag, data); err != nil {
 		log.Printf("ERROR: failed to render status page: %v", err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.Error(w, loc.Gettext("Internal Server Error"), http.StatusInternalServerError)
 	}
 }
 
 func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
+	loc := s.i18nBundle.From(r.Context())
+
 	// 1. Non-root paths: try path recovery (e.g. /https://...) or render 404 help page
 	if r.URL.Path != "/" {
 		if s.tryPathRecovery(w, r) {
@@ -213,8 +220,8 @@ func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
 		if rec, ok := w.(*responseRecorder); ok {
 			rec.action = "NOT_FOUND"
 		}
-		if err := s.renderer.RenderHelp(w, ui.HelpViewData{
-			ErrorMessage: "The requested page or resource could not be found (404).",
+		if err := s.renderer.RenderHelp(w, loc.Tag, ui.HelpViewData{
+			ErrorMessage: loc.Gettext("The requested page or resource could not be found (404)."),
 			BaseURL:      s.config.BaseURL,
 		}, http.StatusNotFound); err != nil {
 			http.NotFound(w, r)
@@ -256,11 +263,11 @@ func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
 		if rec, ok := w.(*responseRecorder); ok {
 			rec.action = "INVALID_QUERY"
 		}
-		if err := s.renderer.RenderHelp(w, ui.HelpViewData{
-			ErrorMessage: "We could not recognize a valid URL from your request. Check out the usage guide below.",
+		if err := s.renderer.RenderHelp(w, loc.Tag, ui.HelpViewData{
+			ErrorMessage: loc.Gettext("We could not recognize a valid URL from your request. Check out the usage guide below."),
 			BaseURL:      s.config.BaseURL,
 		}, http.StatusBadRequest); err != nil {
-			http.Error(w, "Invalid URL request", http.StatusBadRequest)
+			http.Error(w, loc.Gettext("Invalid URL request"), http.StatusBadRequest)
 		}
 		return
 	}
@@ -274,13 +281,17 @@ func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
 		base = "https://yups.io"
 	}
 	prefix := base + "/?url="
-	if err := s.renderer.RenderIndex(w, ui.IndexViewData{PrefixURL: prefix}); err != nil {
-		http.Error(w, "Failed to render home page", http.StatusInternalServerError)
+	if err := s.renderer.RenderIndex(w, loc.Tag, ui.IndexViewData{PrefixURL: prefix}); err != nil {
+		http.Error(w, loc.Gettext("Failed to render home page"), http.StatusInternalServerError)
 	}
 }
 
-func (s *Server) renderError(w http.ResponseWriter, msg string, statusCode int) {
-	if err := s.renderer.RenderHelp(w, ui.HelpViewData{
+func (s *Server) renderError(w http.ResponseWriter, r *http.Request, statusCode int, msg string, args ...any) {
+	loc := s.i18nBundle.From(r.Context())
+	if len(args) > 0 {
+		msg = fmt.Sprintf(msg, args...)
+	}
+	if err := s.renderer.RenderHelp(w, loc.Tag, ui.HelpViewData{
 		ErrorMessage: msg,
 		BaseURL:      s.config.BaseURL,
 	}, statusCode); err != nil {
@@ -289,6 +300,8 @@ func (s *Server) renderError(w http.ResponseWriter, msg string, statusCode int) 
 }
 
 func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, forceResults bool) {
+	loc := s.i18nBundle.From(r.Context())
+
 	rawURL := strings.TrimSpace(r.URL.Query().Get("url"))
 	if rawURL == "" {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
@@ -300,7 +313,7 @@ func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, 
 		if rec, ok := w.(*responseRecorder); ok {
 			rec.action = "INVALID_URL"
 		}
-		s.renderError(w, fmt.Sprintf("Invalid URL provided: %v", err), http.StatusBadRequest)
+		s.renderError(w, r, http.StatusBadRequest, loc.Gettext("Invalid URL provided: %v"), err)
 		return
 	}
 
@@ -315,7 +328,7 @@ func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, 
 			if rec, ok := w.(*responseRecorder); ok {
 				rec.action = "REVERT_ERROR"
 			}
-			s.renderError(w, fmt.Sprintf("Failed to revert proxy URL: %v", err), http.StatusBadRequest)
+			s.renderError(w, r, http.StatusBadRequest, loc.Gettext("Failed to revert proxy URL: %v"), err)
 			return
 		}
 
@@ -324,7 +337,7 @@ func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, 
 			if rec, ok := w.(*responseRecorder); ok {
 				rec.action = "REVERT_ERROR"
 			}
-			s.renderError(w, fmt.Sprintf("Invalid reverted URL: %v", err), http.StatusBadRequest)
+			s.renderError(w, r, http.StatusBadRequest, loc.Gettext("Invalid reverted URL: %v"), err)
 			return
 		}
 
@@ -353,17 +366,17 @@ func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, 
 		}
 		picked, err := proxy.PickRandom(distinct)
 		if err != nil {
-			s.renderError(w, "No proxy available", http.StatusBadGateway)
+			s.renderError(w, r, http.StatusBadGateway, loc.Gettext("No proxy available"))
 			return
 		}
 
 		destURL, err := proxy.Transform(picked, normOrigURL)
 		if err != nil {
-			s.renderError(w, "Failed to generate proxy redirect", http.StatusInternalServerError)
+			s.renderError(w, r, http.StatusInternalServerError, loc.Gettext("Failed to generate proxy redirect"))
 			return
 		}
 
-		w.Header().Set("Vary", "User-Agent")
+		w.Header().Add("Vary", "User-Agent")
 		w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
 		http.Redirect(w, r, destURL, http.StatusTemporaryRedirect)
 		return
@@ -382,6 +395,8 @@ func (s *Server) serveResultsOrRedirect(w http.ResponseWriter, r *http.Request, 
 }
 
 func (s *Server) serveTemporaryRedirect(w http.ResponseWriter, r *http.Request, normURL string) {
+	loc := s.i18nBundle.From(r.Context())
+
 	if rec, ok := w.(*responseRecorder); ok {
 		rec.action = "REDIRECT"
 	}
@@ -391,13 +406,13 @@ func (s *Server) serveTemporaryRedirect(w http.ResponseWriter, r *http.Request, 
 
 	picked, err := proxy.PickRandom(candidates)
 	if err != nil {
-		s.renderError(w, "No proxy available", http.StatusBadGateway)
+		s.renderError(w, r, http.StatusBadGateway, loc.Gettext("No proxy available"))
 		return
 	}
 
 	destURL, err := proxy.Transform(picked, normURL)
 	if err != nil {
-		s.renderError(w, "Failed to generate proxy redirect", http.StatusInternalServerError)
+		s.renderError(w, r, http.StatusInternalServerError, loc.Gettext("Failed to generate proxy redirect"))
 		return
 	}
 
@@ -405,12 +420,14 @@ func (s *Server) serveTemporaryRedirect(w http.ResponseWriter, r *http.Request, 
 	// 1. Temporary redirect (307) so browsers do NOT cache the redirect
 	// 2. Vary: User-Agent header
 	// 3. Cache-Control: no-cache
-	w.Header().Set("Vary", "User-Agent")
+	w.Header().Add("Vary", "User-Agent")
 	w.Header().Set("Cache-Control", "no-cache, no-store, must-revalidate")
 	http.Redirect(w, r, destURL, http.StatusTemporaryRedirect)
 }
 
 func (s *Server) serveResultsPage(w http.ResponseWriter, r *http.Request, normURL string, isBot bool) {
+	loc := s.i18nBundle.From(r.Context())
+
 	if rec, ok := w.(*responseRecorder); ok {
 		if isBot {
 			rec.action = "BOT_PREVIEW"
@@ -434,15 +451,15 @@ func (s *Server) serveResultsPage(w http.ResponseWriter, r *http.Request, normUR
 		var status, statusLabel, statusClass string
 		if cand.Active && cand.AutoCheck {
 			status = "active"
-			statusLabel = "Active"
+			statusLabel = loc.Gettext("Active")
 			statusClass = "status-active"
 		} else if !cand.AutoCheck {
 			status = "manual"
-			statusLabel = "Manual"
+			statusLabel = loc.Gettext("Manual")
 			statusClass = "status-manual"
 		} else {
 			status = "inactive"
-			statusLabel = "Inactive"
+			statusLabel = loc.Gettext("Inactive")
 			statusClass = "status-inactive"
 		}
 
@@ -470,7 +487,7 @@ func (s *Server) serveResultsPage(w http.ResponseWriter, r *http.Request, normUR
 	allProxies = append(allProxies, manualLinks...)
 	allProxies = append(allProxies, inactiveLinks...)
 
-	w.Header().Set("Vary", "User-Agent")
+	w.Header().Add("Vary", "User-Agent")
 	if isBot {
 		// Cache social cards for 1 hour
 		w.Header().Set("Cache-Control", "public, max-age=3600")
@@ -488,8 +505,8 @@ func (s *Server) serveResultsPage(w http.ResponseWriter, r *http.Request, normUR
 		InactiveProxies:    inactiveLinks,
 	}
 
-	if err := s.renderer.RenderResults(w, data); err != nil {
-		http.Error(w, "Failed to render preview", http.StatusInternalServerError)
+	if err := s.renderer.RenderResults(w, loc.Tag, data); err != nil {
+		http.Error(w, loc.Gettext("Failed to render preview"), http.StatusInternalServerError)
 	}
 }
 
@@ -646,30 +663,31 @@ func (s *Server) tryQueryRecovery(w http.ResponseWriter, r *http.Request) bool {
 // ignoredParams contains known query parameters that should be ignored
 // rather than treated as errors (e.g. analytics, search, pagination, sorting, IDs).
 var ignoredParams = map[string]struct{}{
-	"utm_source":           {},
-	"utm_medium":           {},
-	"utm_campaign":         {},
-	"utm_term":             {},
-	"utm_content":          {},
-	"utm_id":               {},
-	"utm_source_platform":  {},
-	"utm_creative_format":  {},
-	"utm_marketing_tactic": {},
-	"query":                {},
-	"search":               {},
-	"filter":               {},
-	"page":                 {},
-	"p":                    {},
-	"limit":                {},
-	"size":                 {},
-	"offset":               {},
-	"sort":                 {},
-	"order":                {},
-	"orderby":              {},
-	"direction":            {},
-	"id":                   {},
-	"userid":               {},
-	"uuid":                 {},
+	"lang":                   {},
+	"utm_source":             {},
+	"utm_medium":             {},
+	"utm_campaign":           {},
+	"utm_term":               {},
+	"utm_content":            {},
+	"utm_id":                 {},
+	"utm_source_platform":    {},
+	"utm_creative_format":    {},
+	"utm_marketing_tactic":   {},
+	"query":                  {},
+	"search":                 {},
+	"filter":                 {},
+	"page":                   {},
+	"p":                      {},
+	"limit":                  {},
+	"size":                   {},
+	"offset":                 {},
+	"sort":                   {},
+	"order":                  {},
+	"orderby":                {},
+	"direction":              {},
+	"id":                     {},
+	"userid":                 {},
+	"uuid":                   {},
 }
 
 func isIgnoredParam(param string) bool {
@@ -681,7 +699,7 @@ func hasExtraParams(query url.Values) bool {
 	for k := range query {
 		lk := strings.ToLower(k)
 		switch lk {
-		case "", "url", "action", "view", "mode":
+		case "", "url", "action", "view", "mode", "lang":
 			// Allowed canonical parameters
 		default:
 			if isIgnoredParam(lk) {

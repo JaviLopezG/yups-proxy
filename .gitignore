@@ -6,3 +6,9 @@
 
 # Local environment
 .env
+
+# gettext / Poedit artifacts
+*.mo
+*.po~
+*~
+*.bak

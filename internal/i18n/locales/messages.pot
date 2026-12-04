@@ -1,0 +1,387 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 16:47+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: internal/server/server.go:168
+msgid "Failed to render help page"
+msgstr ""
+
+#: internal/server/server.go:182
+msgid "Method not allowed"
+msgstr ""
+
+#: internal/server/server.go:208
+msgid "Internal Server Error"
+msgstr ""
+
+#: internal/server/server.go:224
+msgid "The requested page or resource could not be found (404)."
+msgstr ""
+
+#: internal/server/server.go:267
+msgid ""
+"We could not recognize a valid URL from your request. Check out the usage "
+"guide below."
+msgstr ""
+
+#: internal/server/server.go:270
+msgid "Invalid URL request"
+msgstr ""
+
+#: internal/server/server.go:285
+msgid "Failed to render home page"
+msgstr ""
+
+#: internal/server/server.go:316
+msgid "Invalid URL provided: %v"
+msgstr ""
+
+#: internal/server/server.go:331
+msgid "Failed to revert proxy URL: %v"
+msgstr ""
+
+#: internal/server/server.go:340
+msgid "Invalid reverted URL: %v"
+msgstr ""
+
+#: internal/server/server.go:369 internal/server/server.go:409
+msgid "No proxy available"
+msgstr ""
+
+#: internal/server/server.go:375 internal/server/server.go:415
+msgid "Failed to generate proxy redirect"
+msgstr ""
+
+#: internal/server/server.go:454 internal/ui/templates/results.html:501
+#: internal/ui/templates/status.html:393 internal/ui/templates/status.html:423
+msgid "Active"
+msgstr ""
+
+#: internal/server/server.go:458 internal/ui/templates/results.html:533
+#: internal/ui/templates/status.html:401
+msgid "Manual"
+msgstr ""
+
+#: internal/server/server.go:462 internal/ui/templates/results.html:565
+#: internal/ui/templates/status.html:397 internal/ui/templates/status.html:424
+msgid "Inactive"
+msgstr ""
+
+#: internal/server/server.go:509
+msgid "Failed to render preview"
+msgstr ""
+
+#: internal/ui/templates/help.html:6
+msgid "How to Use YUPS - Your Unified Proxy Service"
+msgstr ""
+
+#: internal/ui/templates/help.html:10 internal/ui/templates/help.html:334
+msgid "How to Use YUPS"
+msgstr ""
+
+#: internal/ui/templates/help.html:10 internal/ui/templates/help.html:409
+#: internal/ui/templates/index.html:424 internal/ui/templates/status.html:463
+msgid "Help & Guide"
+msgstr ""
+
+#: internal/ui/templates/help.html:319 internal/ui/templates/help.html:407
+#: internal/ui/templates/index.html:377 internal/ui/templates/index.html:422
+#: internal/ui/templates/results.html:451
+#: internal/ui/templates/results.html:583 internal/ui/templates/status.html:358
+#: internal/ui/templates/status.html:461
+msgid "Home"
+msgstr ""
+
+#: internal/ui/templates/help.html:320 internal/ui/templates/index.html:378
+#: internal/ui/templates/results.html:452 internal/ui/templates/status.html:359
+msgid "Help"
+msgstr ""
+
+#: internal/ui/templates/help.html:321 internal/ui/templates/index.html:379
+#: internal/ui/templates/results.html:453 internal/ui/templates/status.html:360
+msgid "Status"
+msgstr ""
+
+#: internal/ui/templates/help.html:328 internal/ui/templates/status.html:413
+msgid "Notice"
+msgstr ""
+
+#: internal/ui/templates/help.html:335
+msgid ""
+"Your Unified Proxy Service bridges the web to privacy-respecting, fast, and "
+"open alternatives."
+msgstr ""
+
+#: internal/ui/templates/help.html:343
+msgid "Get any link"
+msgstr ""
+
+#: internal/ui/templates/help.html:345
+msgid ""
+"Find an article, tweet, post, or video that you want to open privately or "
+"share with friends without tracking or login walls."
+msgstr ""
+
+#: internal/ui/templates/help.html:357
+msgid "Prepend"
+msgstr ""
+
+#: internal/ui/templates/help.html:357
+msgid "(or simply"
+msgstr ""
+
+#: internal/ui/templates/help.html:359
+msgid "Place the YUPS address right in front of your destination link:"
+msgstr ""
+
+#: internal/ui/templates/help.html:365
+msgid "Tip: You can also prepend"
+msgstr ""
+
+#: internal/ui/templates/help.html:365
+msgid "directly to any URL without query parameters:"
+msgstr ""
+
+#: internal/ui/templates/help.html:377
+msgid "Open or share seamlessly"
+msgstr ""
+
+#: internal/ui/templates/help.html:379
+msgid ""
+"Depending on how you use the link, YUPS takes care of the rest automatically:"
+msgstr ""
+
+#: internal/ui/templates/help.html:384
+msgid "In your browser"
+msgstr ""
+
+#: internal/ui/templates/help.html:385
+msgid ""
+"You are instantly redirected to a working, fast alternative frontend (such "
+"as Redlib, Nitter, or Invidious)."
+msgstr ""
+
+#: internal/ui/templates/help.html:388
+msgid "Shared on chat apps"
+msgstr ""
+
+#: internal/ui/templates/help.html:389
+msgid ""
+"When posted on Telegram, WhatsApp, Discord, or Slack, a rich preview card "
+"with image and title is generated automatically."
+msgstr ""
+
+#: internal/ui/templates/help.html:392
+msgid "Choose your mirror"
+msgstr ""
+
+#: internal/ui/templates/help.html:393
+msgid "Add"
+msgstr ""
+
+#: internal/ui/templates/help.html:393
+msgid "to see all available mirrors and select your preferred proxy manually."
+msgstr ""
+
+#: internal/ui/templates/help.html:401
+msgid "Try it on YUPS Home →"
+msgstr ""
+
+#: internal/ui/templates/help.html:411 internal/ui/templates/index.html:426
+#: internal/ui/templates/status.html:465
+msgid "Proxy Status"
+msgstr ""
+
+#: internal/ui/templates/help.html:413 internal/ui/templates/index.html:428
+#: internal/ui/templates/status.html:467
+msgid "GitHub Repository"
+msgstr ""
+
+#: internal/ui/templates/help.html:420 internal/ui/templates/index.html:435
+#: internal/ui/templates/results.html:596 internal/ui/templates/status.html:474
+msgid "Accessible, open and privacy-respecting web aggregation"
+msgstr ""
+
+#: internal/ui/templates/index.html:6
+msgid "YUPS - Your Unified Proxy Service"
+msgstr ""
+
+#: internal/ui/templates/index.html:387
+msgid "Your Unified Proxy Service"
+msgstr ""
+
+#: internal/ui/templates/index.html:398
+msgid "x.com/..., reddit.com/..., or any page"
+msgstr ""
+
+#: internal/ui/templates/index.html:404 internal/ui/templates/index.html:409
+msgid "Copy"
+msgstr ""
+
+#: internal/ui/templates/index.html:404
+msgid "Copied!"
+msgstr ""
+
+#: internal/ui/templates/index.html:413
+msgid "I'm feeling lucky"
+msgstr ""
+
+#: internal/ui/templates/index.html:414
+msgid "Get proxy links"
+msgstr ""
+
+#: internal/ui/templates/index.html:416
+msgid ""
+"Pressing Enter triggers I'm feeling lucky and redirects immediately to a "
+"fast proxy mirror."
+msgstr ""
+
+#: internal/ui/templates/results.html:6
+msgid "YUPS Proxy"
+msgstr ""
+
+#: internal/ui/templates/results.html:472
+msgid "Source:"
+msgstr ""
+
+#: internal/ui/templates/results.html:474
+msgid "First seen:"
+msgstr ""
+
+#: internal/ui/templates/results.html:481
+msgid "Available Proxy Mirrors"
+msgstr ""
+
+#: internal/ui/templates/results.html:489
+msgid "Active Proxies"
+msgstr ""
+
+#: internal/ui/templates/results.html:491
+msgid "Verified online by health checks"
+msgstr ""
+
+#: internal/ui/templates/results.html:508
+#: internal/ui/templates/results.html:540
+#: internal/ui/templates/results.html:572
+msgid "Open in %s →"
+msgstr ""
+
+#: internal/ui/templates/results.html:521
+msgid "Manual Mode Proxies"
+msgstr ""
+
+#: internal/ui/templates/results.html:523
+msgid "Excluded from automated health checks"
+msgstr ""
+
+#: internal/ui/templates/results.html:553
+msgid "Inactive Proxies"
+msgstr ""
+
+#: internal/ui/templates/results.html:555
+msgid "Currently failing health checks or offline"
+msgstr ""
+
+#: internal/ui/templates/status.html:6
+msgid "Proxy Status - YUPS"
+msgstr ""
+
+#: internal/ui/templates/status.html:353
+msgid "Auto-refresh"
+msgstr ""
+
+#: internal/ui/templates/status.html:355
+msgid "Paused"
+msgstr ""
+
+#: internal/ui/templates/status.html:356
+msgid "Refresh"
+msgstr ""
+
+#: internal/ui/templates/status.html:367
+msgid "YUPS Proxy Status"
+msgstr ""
+
+#: internal/ui/templates/status.html:368
+msgid ""
+"Live health checks and availability monitoring for configured proxy "
+"instances."
+msgstr ""
+
+#: internal/ui/templates/status.html:372
+msgid "Initial Health Check in Progress"
+msgstr ""
+
+#: internal/ui/templates/status.html:373
+msgid ""
+"The background checker is verifying proxies for the first time. This page "
+"will update automatically once complete."
+msgstr ""
+
+#: internal/ui/templates/status.html:380
+msgid "Proxy Health Summary"
+msgstr ""
+
+#: internal/ui/templates/status.html:382
+msgid "Checked: %s (took %s)"
+msgstr ""
+
+#: internal/ui/templates/status.html:389
+msgid "Total Proxies"
+msgstr ""
+
+#: internal/ui/templates/status.html:406
+msgid "Fallback Active"
+msgstr ""
+
+#: internal/ui/templates/status.html:413
+msgid "All probed proxies were down or unresponsive for categories:"
+msgstr ""
+
+#: internal/ui/templates/status.html:414
+msgid ""
+"They have been kept active as a fallback in case an upstream bot challenge "
+"or software update expelled bot requests."
+msgstr ""
+
+#: internal/ui/templates/status.html:418
+msgid "Breakdown by Service"
+msgstr ""
+
+#: internal/ui/templates/status.html:422
+msgid "Service"
+msgstr ""
+
+#: internal/ui/templates/status.html:425
+msgid "Manual / Skipped"
+msgstr ""
+
+#: internal/ui/templates/status.html:426
+msgid "Category Fallback"
+msgstr ""
+
+#: internal/ui/templates/status.html:446
+msgid "Detailed Check Results"
+msgstr ""
+
+#: internal/ui/templates/status.html:447
+msgid "%d entry"
+msgid_plural "%d entries"
+msgstr[0] ""
+msgstr[1] ""
