@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:47+0100\n"
+"POT-Creation-Date: 2026-12-11 12:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -96,7 +96,8 @@ msgid "How to Use YUPS"
 msgstr ""
 
 #: internal/ui/templates/help.html:10 internal/ui/templates/help.html:409
-#: internal/ui/templates/index.html:424 internal/ui/templates/status.html:463
+#: internal/ui/templates/index.html:424 internal/ui/templates/results.html:585
+#: internal/ui/templates/status.html:463
 msgid "Help & Guide"
 msgstr ""
 
@@ -204,12 +205,12 @@ msgid "Try it on YUPS Home →"
 msgstr ""
 
 #: internal/ui/templates/help.html:411 internal/ui/templates/index.html:426
-#: internal/ui/templates/status.html:465
+#: internal/ui/templates/results.html:587 internal/ui/templates/status.html:465
 msgid "Proxy Status"
 msgstr ""
 
 #: internal/ui/templates/help.html:413 internal/ui/templates/index.html:428
-#: internal/ui/templates/status.html:467
+#: internal/ui/templates/results.html:589 internal/ui/templates/status.html:467
 msgid "GitHub Repository"
 msgstr ""
 
@@ -218,8 +219,15 @@ msgstr ""
 msgid "Accessible, open and privacy-respecting web aggregation"
 msgstr ""
 
-#: internal/ui/templates/index.html:6
+#: internal/ui/templates/index.html:6 internal/ui/templates/index.html:10
+#: internal/ui/templates/index.html:15
 msgid "YUPS - Your Unified Proxy Service"
+msgstr ""
+
+#: internal/ui/templates/index.html:7 internal/ui/templates/index.html:11
+#: internal/ui/templates/index.html:16
+msgid ""
+"Access web content seamlessly via privacy-preserving and alternative proxies."
 msgstr ""
 
 #: internal/ui/templates/index.html:387

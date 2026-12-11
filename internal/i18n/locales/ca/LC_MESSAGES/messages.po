@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: yups-proxy\n"
 "Report-Msgid-Bugs-To: https://github.com/JaviLopezG/yups-proxy/issues\n"
-"POT-Creation-Date: 2026-12-02 16:47+0100\n"
+"POT-Creation-Date: 2026-12-11 12:43+0100\n"
 "PO-Revision-Date: 2026-12-02 16:50+0100\n"
 "Last-Translator: Dani Talens <dtalens@dtalens.com>\n"
 "Language-Team: Catalan\n"
@@ -97,7 +97,8 @@ msgid "How to Use YUPS"
 msgstr "Com utilitzar YUPS"
 
 #: internal/ui/templates/help.html:10 internal/ui/templates/help.html:409
-#: internal/ui/templates/index.html:424 internal/ui/templates/status.html:463
+#: internal/ui/templates/index.html:424 internal/ui/templates/results.html:585
+#: internal/ui/templates/status.html:463
 msgid "Help & Guide"
 msgstr "Ajuda i guia"
 
@@ -217,12 +218,12 @@ msgid "Try it on YUPS Home →"
 msgstr "Prova-ho a l'inici de YUPS →"
 
 #: internal/ui/templates/help.html:411 internal/ui/templates/index.html:426
-#: internal/ui/templates/status.html:465
+#: internal/ui/templates/results.html:587 internal/ui/templates/status.html:465
 msgid "Proxy Status"
 msgstr "Estat dels proxys"
 
 #: internal/ui/templates/help.html:413 internal/ui/templates/index.html:428
-#: internal/ui/templates/status.html:467
+#: internal/ui/templates/results.html:589 internal/ui/templates/status.html:467
 msgid "GitHub Repository"
 msgstr "Repositori de GitHub"
 
@@ -231,9 +232,18 @@ msgstr "Repositori de GitHub"
 msgid "Accessible, open and privacy-respecting web aggregation"
 msgstr "Agregació web accessible, oberta i respectuosa amb la privadesa"
 
-#: internal/ui/templates/index.html:6
+#: internal/ui/templates/index.html:6 internal/ui/templates/index.html:10
+#: internal/ui/templates/index.html:15
 msgid "YUPS - Your Unified Proxy Service"
 msgstr "YUPS - El teu servei de proxy unificat"
+
+#: internal/ui/templates/index.html:7 internal/ui/templates/index.html:11
+#: internal/ui/templates/index.html:16
+msgid ""
+"Access web content seamlessly via privacy-preserving and alternative proxies."
+msgstr ""
+"Accediu al contingut web mitjançant proxies alternatius que preserven la "
+"privadesa."
 
 #: internal/ui/templates/index.html:387
 msgid "Your Unified Proxy Service"
@@ -277,7 +287,7 @@ msgstr "Font:"
 
 #: internal/ui/templates/results.html:474
 msgid "First seen:"
-msgstr "Vist per última vegada:"
+msgstr "Vist per primera vegada:"
 
 #: internal/ui/templates/results.html:481
 msgid "Available Proxy Mirrors"
