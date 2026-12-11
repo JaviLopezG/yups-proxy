@@ -104,7 +104,8 @@ func (b *Bundle) Match(prefs ...string) (language.Tag, *translate.Translations) 
 	if len(want) == 0 {
 		return b.tags[0], b.Translator(b.tags[0])
 	}
-	tag, _, _ := b.matcher.Match(want...)
+	_, idx, _ := b.matcher.Match(want...)
+	tag := b.tags[idx]
 	return tag, b.Translator(tag)
 }
 
