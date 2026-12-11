@@ -217,9 +217,10 @@ When adding or modifying translatable strings (`{{ T "..." }}` in HTML
 templates or `loc.Gettext(...)` in Go), run `make i18n` so `messages.pot` and
 all `.po` catalogs stay in sync without losing existing translations.
 
-## Contact
+## Contributors
 
-- Maintainer: ([mail@javilopezg.com](mailto:mail@javilopezg.com))
+- Maintainer: Javi López ([mail@javilopezg.com](mailto:mail@javilopezg.com))
+- Contributor: Dani Talens ([dtalens@dtalens.com](dtalens@dtalens.com))
 
 ## License
 
