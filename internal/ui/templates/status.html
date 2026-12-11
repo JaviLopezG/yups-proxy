@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ .Lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proxy Status - YUPS</title>
+    <title>{{ T "Proxy Status - YUPS" }}</title>
     <meta name="description" content="Live proxy health check and availability status for YUPS.">
 
     <!-- Favicons -->
@@ -350,80 +350,80 @@
         <div class="header-controls">
             <label class="refresh-toggle" title="Automatically refresh every 5 minutes">
                 <input type="checkbox" id="auto-refresh-toggle" checked>
-                <span>Auto-refresh</span>
+                <span>{{ T "Auto-refresh" }}</span>
             </label>
-            <span class="countdown-badge" id="countdown-badge">05:00</span>
-            <button class="btn-refresh" onclick="location.reload()">Refresh</button>
+            <span class="countdown-badge" id="countdown-badge" data-label-paused="{{ T "Paused" }}">05:00</span>
+            <button class="btn-refresh" onclick="location.reload()">{{ T "Refresh" }}</button>
             <nav class="header-nav">
-                <a href="/" class="nav-link">Home</a>
-                <a href="/help" class="nav-link">Help</a>
-                <a href="/status" class="nav-link active">Status</a>
+                <a href="/" class="nav-link">{{ T "Home" }}</a>
+                <a href="/help" class="nav-link">{{ T "Help" }}</a>
+                <a href="/status" class="nav-link active">{{ T "Status" }}</a>
             </nav>
         </div>
     </header>
 
     <main>
         <div style="margin-bottom: 24px;">
-            <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--dark-brown); margin-bottom: 4px;">YUPS Proxy Status</h1>
-            <p style="font-size: 0.95rem; color: var(--muted-text);">Live health checks and availability monitoring for configured proxy instances.</p>
+            <h1 style="font-size: 1.6rem; font-weight: 800; color: var(--dark-brown); margin-bottom: 4px;">{{ T "YUPS Proxy Status" }}</h1>
+            <p style="font-size: 0.95rem; color: var(--muted-text);">{{ T "Live health checks and availability monitoring for configured proxy instances." }}</p>
         </div>
         {{if not .HasReport}}
         <div class="section-card" style="text-align: center; padding: 48px 24px;">
-            <h2 style="color: var(--dark-brown); margin-bottom: 12px;">Initial Health Check in Progress</h2>
-            <p style="color: var(--muted-text);">The background checker is verifying proxies for the first time. This page will update automatically once complete.</p>
+            <h2 style="color: var(--dark-brown); margin-bottom: 12px;">{{ T "Initial Health Check in Progress" }}</h2>
+            <p style="color: var(--muted-text);">{{ T "The background checker is verifying proxies for the first time. This page will update automatically once complete." }}</p>
         </div>
         {{else}}
 
         <!-- 1. SUMMARY AT THE TOP -->
         <section class="section-card">
             <div class="section-title">
-                <span>Proxy Health Summary</span>
+                <span>{{ T "Proxy Health Summary" }}</span>
                 <span style="font-size: 0.85rem; font-weight: 400; color: var(--muted-text);">
-                    Checked: {{.CheckedAtFormatted}} (took {{.DurationFormatted}})
+                    {{ printf (T "Checked: %s (took %s)") .CheckedAtFormatted .DurationFormatted }}
                 </span>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-box">
                     <div class="stat-value val-total">{{.Total}}</div>
-                    <div class="stat-label">Total Proxies</div>
+                    <div class="stat-label">{{ T "Total Proxies" }}</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-value val-active">{{.Active}}</div>
-                    <div class="stat-label">Active</div>
+                    <div class="stat-label">{{ T "Active" }}</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-value val-inactive">{{.Inactive}}</div>
-                    <div class="stat-label">Inactive</div>
+                    <div class="stat-label">{{ T "Inactive" }}</div>
                 </div>
                 <div class="stat-box">
                     <div class="stat-value val-skipped">{{.Skipped}}</div>
-                    <div class="stat-label">Manual</div>
+                    <div class="stat-label">{{ T "Manual" }}</div>
                 </div>
                 {{if gt .Fallback 0}}
                 <div class="stat-box">
                     <div class="stat-value val-fallback">{{.Fallback}}</div>
-                    <div class="stat-label">Fallback Active</div>
+                    <div class="stat-label">{{ T "Fallback Active" }}</div>
                 </div>
                 {{end}}
             </div>
 
             {{if .FallbackServices}}
             <div class="notice-box">
-                <strong>Notice:</strong> All probed proxies were down or unresponsive for categories: <em>{{range $i, $s := .FallbackServices}}{{if $i}}, {{end}}{{$s}}{{end}}</em>.<br>
-                They have been kept active as a fallback in case an upstream bot challenge or software update expelled bot requests.
+                <strong>{{ T "Notice" }}</strong>: {{ T "All probed proxies were down or unresponsive for categories:" }} <em>{{range $i, $s := .FallbackServices}}{{if $i}}, {{end}}{{$s}}{{end}}</em>.<br>
+                {{ T "They have been kept active as a fallback in case an upstream bot challenge or software update expelled bot requests." }}
             </div>
             {{end}}
 
-            <h3 style="font-size: 1rem; color: var(--dark-brown); margin-bottom: 12px;">Breakdown by Service</h3>
+            <h3 style="font-size: 1rem; color: var(--dark-brown); margin-bottom: 12px;">{{ T "Breakdown by Service" }}</h3>
             <table class="breakdown-table">
                 <thead>
                     <tr>
-                        <th>Service</th>
-                        <th>Active</th>
-                        <th>Inactive</th>
-                        <th>Manual / Skipped</th>
-                        <th>Category Fallback</th>
+                        <th>{{ T "Service" }}</th>
+                        <th>{{ T "Active" }}</th>
+                        <th>{{ T "Inactive" }}</th>
+                        <th>{{ T "Manual / Skipped" }}</th>
+                        <th>{{ T "Category Fallback" }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -443,8 +443,8 @@
         <!-- 2. DETAIL AT THE BOTTOM -->
         <section class="section-card">
             <div class="section-title">
-                <span>Detailed Check Results</span>
-                <span style="font-size: 0.85rem; font-weight: 400; color: var(--muted-text);">{{len .Results}} entries</span>
+                <span>{{ T "Detailed Check Results" }}</span>
+                <span style="font-size: 0.85rem; font-weight: 400; color: var(--muted-text);">{{ printf (N "%d entry" "%d entries" (len .Results)) (len .Results) }}</span>
             </div>
 
             <div class="terminal-container">
@@ -458,20 +458,20 @@
 
     <footer>
         <div class="footer-links">
-            <a href="/">Home</a>
+            <a href="/">{{ T "Home" }}</a>
             <span>•</span>
-            <a href="/help">Help & Guide</a>
+            <a href="/help">{{ T "Help & Guide" }}</a>
             <span>•</span>
-            <a href="/status">Proxy Status</a>
+            <a href="/status">{{ T "Proxy Status" }}</a>
             <span>•</span>
-            <a href="https://github.com/javilopezg/yups-proxy" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            <a href="https://github.com/javilopezg/yups-proxy" target="_blank" rel="noopener noreferrer">{{ T "GitHub Repository" }}</a>
             <span>•</span>
             <a href="mailto:mail@javilopezg.com">mail@javilopezg.com</a>
             <span>•</span>
             <span>BSD-3-Clause License</span>
         </div>
         <div>
-            YUPS • Accessible, open and privacy-respecting web aggregation
+            YUPS • {{ T "Accessible, open and privacy-respecting web aggregation" }}
         </div>
     </footer>
 
@@ -492,7 +492,7 @@
 
             function updateDisplay() {
                 if (!toggle.checked) {
-                    badge.textContent = 'Paused';
+                    badge.textContent = badge.dataset.labelPaused;
                     badge.style.background = '#E2D5C8';
                     badge.style.color = '#7D6B5D';
                     return;

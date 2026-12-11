@@ -1,4 +1,4 @@
-.PHONY: all build run test test-raw check-proxies docker-build docker-run clean help
+.PHONY: all build run test test-raw check-proxies i18n i18n-check docker-build docker-run clean help
 
 all: build test
 
@@ -9,6 +9,8 @@ help:
 	@echo "  test          Run tests with formatted, readable output"
 	@echo "  test-raw      Run standard go test -v ./..."
 	@echo "  check-proxies Verify proxy availability and update proxies.csv"
+	@echo "  i18n          Regenerate the .pot and sync .po catalogs"
+	@echo "  i18n-check    Validate .pot, locale layout, and .po catalogs"
 	@echo "  docker-build  Build the Docker container image"
 	@echo "  docker-run    Run the Docker container on port 8080"
 	@echo "  clean         Remove compiled binaries"
@@ -27,6 +29,13 @@ test-raw:
 
 check-proxies:
 	go run ./cmd/yups -check -update-csv
+
+i18n:
+	go tool gobabel extract -c Translators: -o internal/i18n/locales/messages.pot .
+	go tool gobabel update -i internal/i18n/locales/messages.pot -d internal/i18n/locales
+
+i18n-check:
+	@./scripts/i18n-check.sh
 
 docker-build:
 	docker build -t yups:latest .
