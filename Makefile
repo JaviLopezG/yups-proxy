@@ -10,7 +10,7 @@ help:
 	@echo "  test-raw      Run standard go test -v ./..."
 	@echo "  check-proxies Verify proxy availability and update proxies.csv"
 	@echo "  i18n          Regenerate the .pot and sync .po catalogs"
-	@echo "  i18n-check    Verify the .pot is up to date (for CI)"
+	@echo "  i18n-check    Validate .pot, locale layout, and .po catalogs"
 	@echo "  docker-build  Build the Docker container image"
 	@echo "  docker-run    Run the Docker container on port 8080"
 	@echo "  clean         Remove compiled binaries"
@@ -35,10 +35,7 @@ i18n:
 	go tool gobabel update -i internal/i18n/locales/messages.pot -d internal/i18n/locales
 
 i18n-check:
-	@go tool gobabel extract -c Translators: -o /tmp/messages.pot .
-	@diff -I '^"POT-Creation-Date' -u internal/i18n/locales/messages.pot /tmp/messages.pot \
-		&& echo "messages.pot is up to date" \
-		|| { echo "messages.pot is out of date: run 'make i18n'"; exit 1; }
+	@./scripts/i18n-check.sh
 
 docker-build:
 	docker build -t yups:latest .

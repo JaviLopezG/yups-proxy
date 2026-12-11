@@ -35,14 +35,11 @@ jobs:
       - name: Run tests
         run: go test -count=1 ./...
 
-      - name: Validate PO catalogs
+      - name: Install gettext and validate i18n
         run: |
-          sudo apt-get update
-          sudo apt-get install -y gettext
-          for po in internal/i18n/locales/*/LC_MESSAGES/messages.po; do
-            echo "checking $po"
-            msgfmt -c -o /dev/null "$po"
-          done
-
-      - name: Translations up to date
-        run: make i18n-check
+          if [ "$(id -u)" -eq 0 ]; then
+            apt-get update && apt-get install -y gettext
+          else
+            sudo apt-get update && sudo apt-get install -y gettext
+          fi
+          make i18n-check
