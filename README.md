@@ -82,6 +82,12 @@ make test
 # Verify proxy availability and update proxies.csv
 make check-proxies
 
+# Regenerate messages.pot and sync .po catalogs
+make i18n
+
+# Validate .pot, locale layout, and .po catalogs (requires gettext)
+make i18n-check
+
 # Build Docker image
 make docker-build
 ```
@@ -105,6 +111,13 @@ go test -v ./test/...
 
 # Verify proxy availability and update proxies.csv
 go run ./cmd/yups -check -update-csv
+
+# Extract translatable strings and update .po catalogs
+go tool gobabel extract -c Translators: -o internal/i18n/locales/messages.pot .
+go tool gobabel update -i internal/i18n/locales/messages.pot -d internal/i18n/locales
+
+# Validate i18n setup (requires GNU gettext)
+./scripts/i18n-check.sh
 ```
 
 ## Configuration
@@ -171,6 +184,38 @@ service,tech,type,proxy_url,patterns,description,active,auto-check
 
 We invite everyone to self-host their own instances, replicate the dataset, and
 contribute improvements.
+
+## Contributing Translations (i18n)
+
+YUPS uses `gettext` catalogs (`.pot`/`.po`) embedded directly in the binary via
+`gobabel`. English (`en`) is the source language in code and templates, and
+requests resolve their language from `?lang=`, the `lang` cookie, and the
+`Accept-Language` header (with regional tags such as `es-AR` or `ca-ES`
+falling back automatically to `es` or `ca`).
+
+To add a new language (replace `fr` with an `xx` or `xx-YY` code, hyphenated):
+
+1. Install GNU `gettext` (for `msginit` and validation) and create the catalog:
+
+   ```bash
+   mkdir -p internal/i18n/locales/fr/LC_MESSAGES
+   msginit -i internal/i18n/locales/messages.pot -o internal/i18n/locales/fr/LC_MESSAGES/messages.po -l fr --no-translator
+   ```
+
+2. Translate every `msgstr` (and `msgstr[0]`/`msgstr[1]` for plurals) in
+   `internal/i18n/locales/fr/LC_MESSAGES/messages.po` (with a text editor or
+   Poedit). Do not commit compiled `.mo` files, and never edit `messages.pot` by
+   hand.
+3. Validate the catalog and test suite:
+
+   ```bash
+   make i18n-check
+   make build test
+   ```
+
+When adding or modifying translatable strings (`{{ T "..." }}` in HTML
+templates or `loc.Gettext(...)` in Go), run `make i18n` so `messages.pot` and
+all `.po` catalogs stay in sync without losing existing translations.
 
 ## Contact
 
